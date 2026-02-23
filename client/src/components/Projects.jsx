@@ -2,17 +2,12 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { fetchProjects } from "./api/projectsApi";
 import { useNavigate } from "react-router-dom";
-// import Box from '@mui/joy/Box';
-// import List from '@mui/joy/List';
-// import ListItem from '@mui/joy/ListItem';
-// import ListItemDecorator from '@mui/joy/ListItemDecorator';
-// import ListItemButton from '@mui/joy/ListItemButton';
-// import Typography from '@mui/joy/Typography';
-// import Home from '@mui/icons-material/Home';
+import { LuArrowRight, LuExternalLink, LuGithub } from "react-icons/lu";
 
 export default function Projects() {
     const [projects, setProjects] = useState([]);
     const navigate = useNavigate();
+
     useEffect(() => {
         const getProducts = async () => {
             try {
@@ -26,138 +21,81 @@ export default function Projects() {
                 console.error("Error fetching projects:", error.message);
             }
         };
-
         getProducts();
     }, []);
 
     const truncateText = (text, wordLimit) => {
         if (!text) return "";
         const words = text.split(" ");
-        if (words.length > wordLimit) {
-            return words.slice(0, wordLimit).join(" ") + "...";
-        }
-        return text;
+        return words.length > wordLimit ? words.slice(0, wordLimit).join(" ") + "..." : text;
     };
-
-    const handleNavigate = (projectId) => {
-        navigate(`/project/${projectId}`);
-    };
-
 
     return (
-        <>
+        <div className="w-full section-container -mt-24">
             <motion.div
-                className="flex justify-center items-center text-[30px] font-bold h-[70px] bg-gradient-to-r from-[#2A3386] to-[#00659A] text-transparent bg-clip-text"
-                initial={{ opacity: 0, y: -50 }}
-                animate={{ opacity: 1, y: 0 }}
+                className="flex flex-col items-center mb-20"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8 }}
+                viewport={{ once: true }}
             >
-                <h1>My Creative Projects</h1>
+                <span className="text-indigo-600 font-extrabold tracking-[0.2em] text-xs uppercase mb-4">My Showcase</span>
+                <h2 className="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 text-center tracking-tight">
+                    Creative <span className="text-gradient">Portfolio</span>
+                </h2>
+                <div className="w-20 h-1.5 bg-indigo-600 rounded-full" />
             </motion.div>
 
-            {/* <div className="flex"> */}
-                {/* <div className="fixed top-20 left-0 h-full w-64 overflow-y-auto py-[120px]">
-                    <Box
-                        sx={{
-                            flexGrow: 1,
-                            display: 'flex',
-                            justifyContent: 'center',
-                            gap: 2,
-                            flexWrap: 'wrap',
-                            '& > *': { minWidth: 0, flexBasis: 200 },
-                        }}
+            <motion.div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                {projects.map((project, index) => (
+                    <motion.div
+                        key={project._id}
+                        className="bg-white rounded-3xl p-4 md:p-5 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col"
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ delay: index * 0.1, duration: 0.6 }}
+                        viewport={{ once: true }}
+                        onClick={() => navigate(`/project/${project._id}`)}
                     >
-                        <div>
-                           
-                            <List
-                                size="md"
-                                variant="outlined"
-                                sx={{ maxWidth: 300, borderRadius: 'sm' }}
-                            >
-                                <ListItem>
-                                    <ListItemButton>
-                                        <ListItemDecorator>
-                                            <Home />
-                                        </ListItemDecorator>
-                                        Home
-                                    </ListItemButton>
-                                </ListItem>
-                                <ListItem>
-                                    <ListItemButton>Projects</ListItemButton>
-                                </ListItem>
-                                <ListItem>
-                                    <ListItemButton>Settings</ListItemButton>
-                                </ListItem>
-                                <ListItem>
-                                    <ListItemButton>Projects</ListItemButton>
-                                </ListItem>
-                                <ListItem>
-                                    <ListItemButton>Settings</ListItemButton>
-                                </ListItem>
-                                <ListItem>
-                                    <ListItemButton>Projects</ListItemButton>
-                                </ListItem>
-                                <ListItem>
-                                    <ListItemButton>Settings</ListItemButton>
-                                </ListItem>
-                            </List>
+                        {/* Image Container */}
+                        <div className="w-full h-40 md:h-52 rounded-2xl overflow-hidden mb-6 relative">
+                            <img
+                                src={project.image1}
+                                alt={project.title}
+                                className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                            />
                         </div>
-                    </Box>
-                </div> */}
 
-                <motion.div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 px-8 py-10 overflow-y-auto">
-                    {projects.map((project, index) => (
-                        <motion.div
-                            key={project._id}
-                            className="w-full bg-white border-2 border-gray-300 rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-2"
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            whileInView={{
-                                opacity: [0, 1],
-                                x: index % 2 === 0 ? [-50, 0] : [50, 0],
-                                y: [-20, 0],
-                            }}
-                            transition={{
-                                opacity: { duration: 0.5 },
-                                x: { duration: 0.7 },
-                                y: { duration: 0.7 },
-                            }}
-                            viewport={{ once: false, amount: 0.2 }}
-                            onClick={() => handleNavigate(project._id)}
-                        >
-                            <div className="relative p-3">
-                                <motion.img
-                                    src={project.image1}
-                                    alt={project.title}
-                                    className="w-full h-48 object-cover rounded-lg border-2 border-gray-300"
-                                    initial={{ scale: 0.9, opacity: 0 }}
-                                    animate={{ scale: 1, opacity: 1 }}
-                                    transition={{ delay: index * 0.1, duration: 0.5 }}
-                                />
-                            </div>
-                            <motion.p className="text-[16px] text-gray-600 mt-2 text-end pr-[15px]">
-                                {project.projectLanguage}
-                            </motion.p>
-                            <div className="p-5">
-                                <motion.h1 className="text-[22px] font-bold bg-gradient-to-r from-[#2A3386] to-[#00659A] text-transparent bg-clip-text">
-                                    {truncateText(project.title, 6)}
-                                </motion.h1>
-                                <motion.p className="text-[16px] text-gray-600 mt-2">
-                                    {truncateText(project.description, 10)}
-                                </motion.p>
-                                <motion.a
+                        {/* Content Container */}
+                        <div className="flex-1 flex flex-col px-2 md:px-1">
+                            <h3 className="text-xl md:text-[22px] font-bold text-slate-900 mb-3 leading-tight tracking-tight">
+                                {project.title}
+                            </h3>
+                            <p className="text-slate-600 text-sm leading-relaxed mb-8 line-clamp-3">
+                                {project.description}
+                            </p>
+
+                            {/* Footer Actions */}
+                            <div className="flex items-center justify-between pt-5 border-t border-slate-100 mt-auto">
+                                <a
                                     href={project.githubLink}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-block mt-4 text-blue-500 font-semibold hover:underline"
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="flex items-center gap-2 text-slate-500 hover:text-indigo-600 transition-colors text-xs font-bold uppercase tracking-widest"
                                 >
-                                    View on GitHub
-                                </motion.a>
+                                    <LuGithub size={18} />
+                                    Source
+                                </a>
+                                <button className="flex items-center gap-1.5 text-slate-900 font-extrabold text-xs uppercase tracking-widest hover:gap-2 transition-all">
+                                    Explore
+                                    <LuExternalLink size={16} className="text-slate-900" />
+                                </button>
                             </div>
-                        </motion.div>
-                    ))}
-                </motion.div>
-            {/* </div> */}
-        </>
+                        </div>
+                    </motion.div>
+                ))}
+            </motion.div>
+        </div>
     );
 }

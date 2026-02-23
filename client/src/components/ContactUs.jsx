@@ -1,120 +1,133 @@
-import React from 'react';
 import { motion } from 'framer-motion';
-import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaInstagram, FaGithub, FaFacebookF, FaLinkedinIn } from 'react-icons/fa';
+import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaInstagram, FaGithub, FaFacebookF, FaLinkedinIn, FaPaperPlane } from 'react-icons/fa';
 
 const ContactMe = () => {
   return (
-    <div className="bg-gradient-to-r from-[#2A3386] to-[#00659A] min-h-screen flex items-center justify-center p-4 sm:p-8">
-      <motion.div
-        initial={{ opacity: 0, y: 50 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
-        className="bg-white rounded-xl shadow-2xl p-6 sm:p-8 max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"
-      >
-        {/* Left Side - Contact Info */}
+    <main className="min-h-screen pt-40 pb-24 px-6 relative overflow-hidden bg-white">
+      {/* Background Decorative Elements */}
+      <div className="absolute top-1/4 -left-20 w-96 h-96 bg-indigo-500/5 rounded-full blur-[140px] -z-10" />
+      <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-violet-500/5 rounded-full blur-[140px] -z-10" />
+
+      <div className="container mx-auto max-w-6xl">
         <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.5, duration: 1 }}
+          className="flex flex-col items-center mb-24"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
         >
-          <h2 className="text-2xl sm:text-3xl font-bold text-indigo-600 mb-4 sm:mb-6">Contact Me</h2>
-          <p className="text-gray-600 mb-3 sm:mb-4">
-            Feel free to reach out for any project or collaboration!
+          <span className="text-indigo-600 font-extrabold tracking-[0.2em] text-xs uppercase mb-4">Contact</span>
+          <h1 className="text-4xl md:text-7xl font-extrabold text-slate-900 text-center tracking-tight mb-6">
+            Get In <span className="text-gradient">Touch</span>
+          </h1>
+          <div className="w-20 h-1.5 bg-slate-900 rounded-full mb-10" />
+          <p className="text-slate-500 text-lg md:text-xl max-w-2xl text-center font-medium leading-relaxed mb-6">
+            Have a project in mind or just want to say hi? I&apos;m always open to discussing new opportunities and creative ideas.
           </p>
-
-          <div className="flex items-center mb-3 sm:mb-4">
-            <FaPhoneAlt className="text-indigo-600 mr-2 sm:mr-3" />
-            <p className="text-gray-700 text-sm sm:text-base">+91 9737080195</p>
-          </div>
-          <div className="flex items-center mb-3 sm:mb-4">
-            <FaEnvelope className="text-indigo-600 mr-2 sm:mr-3" />
-            <p className="text-gray-700 text-sm sm:text-base">dixitdesai809@gmail.com</p>
-          </div>
-          <div className="flex items-center mb-6 sm:mb-8">
-            <FaMapMarkerAlt className="text-indigo-600 mr-2 sm:mr-3" />
-            <p className="text-gray-700 text-sm sm:text-base">Ahmedabad, Gujarat, India</p>
-          </div>
-
-          {/* Social Media Section */}
-          <h3 className="text-xl sm:text-2xl font-semibold text-indigo-600 mb-2">Connect with me</h3>
-          <p className="text-gray-600 mb-3">Follow me on social media for updates!</p>
-
-          <div className="flex space-x-4">
-            {/* Instagram */}
-            <a
-              href="https://www.instagram.com/dixit_official_0503/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-pink-600 hover:text-pink-800 text-2xl"
-            >
-              <FaInstagram />
-            </a>
-
-            {/* GitHub */}
-            <a
-              href="https://github.com/DesaiDixit123/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-800 hover:text-black text-2xl"
-            >
-              <FaGithub />
-            </a>
-
-            {/* Facebook */}
-            <a
-              href="https://www.facebook.com/dixit.desai.9822?mibextid=rS40aB7S9Ucbxw6v"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-600 hover:text-blue-800 text-2xl"
-            >
-              <FaFacebookF />
-            </a>
-
-            {/* LinkedIn */}
-            <a
-              href="https://www.linkedi
-n.com/in/dixit-
-desai-b636072a5/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-500 hover:text-blue-700 text-2xl"
-            >
-              <FaLinkedinIn />
-            </a>
-          </div>
         </motion.div>
 
-        {/* Right Side - Contact Form */}
-        <motion.form
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.5, duration: 1 }}
-          className="space-y-3 sm:space-y-4"
-        >
-          <input
-            type="text"
-            placeholder="Your Name"
-            className="w-full p-2 sm:p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          />
-          <input
-            type="email"
-            placeholder="Your Email"
-            className="w-full p-2 sm:p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          />
-          <textarea
-            rows="4"
-            placeholder="Your Message"
-            className="w-full p-2 sm:p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          ></textarea>
-          <button
-            type="submit"
-            className="w-full bg-gradient-to-r from-purple-500 to-indigo-600 text-white py-2 sm:py-3 rounded-lg font-semibold hover:bg-indigo-700 transition"
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          {/* Left Side - Contact Info cards */}
+          <motion.div
+            className="lg:col-span-5 space-y-8"
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.2 }}
           >
-            Send Message
-          </button>
-        </motion.form>
-      </motion.div>
-    </div>
+            {[
+              { icon: <FaPhoneAlt />, label: "Call Me", value: "+91 9737080195", color: "text-indigo-600", bg: "bg-indigo-50" },
+              { icon: <FaEnvelope />, label: "Email Me", value: "dixitdesai809@gmail.com", color: "text-violet-600", bg: "bg-violet-50" },
+              { icon: <FaMapMarkerAlt />, label: "Location", value: "Ahmedabad, Gujarat, India", color: "text-rose-600", bg: "bg-rose-50" }
+            ].map((item, i) => (
+              <div key={i} className="glass-card p-10 rounded-[2.5rem] flex items-start gap-8 group">
+                <div className={`p-5 rounded-2xl ${item.bg} ${item.color} text-xl group-hover:scale-110 transition-all duration-500 shadow-sm`}>
+                  {item.icon}
+                </div>
+                <div>
+                  <h3 className="text-slate-400 text-[10px] font-extrabold uppercase tracking-[0.2em] mb-2">{item.label}</h3>
+                  <p className="text-slate-900 text-lg font-extrabold tracking-tight">{item.value}</p>
+                </div>
+              </div>
+            ))}
+
+            {/* Social Links Card */}
+            <div className="glass-card p-10 rounded-[2.5rem]">
+              <h3 className="text-slate-900 font-extrabold text-xl mb-8 tracking-tight">Stay Connected</h3>
+              <div className="flex gap-4">
+                {[
+                  { icon: <FaLinkedinIn />, url: "https://www.linkedin.com/in/dixit-desai-b636072a5/", color: "hover:bg-indigo-600 hover:text-white" },
+                  { icon: <FaGithub />, url: "https://github.com/DesaiDixit123/", color: "hover:bg-slate-900 hover:text-white" },
+                  { icon: <FaInstagram />, url: "https://www.instagram.com/dixit_official_0503/", color: "hover:bg-pink-600 hover:text-white" },
+                  { icon: <FaFacebookF />, url: "https://www.facebook.com/dixit.desai.9822?mibextid=rS40aB7S9Ucbxw6v", color: "hover:bg-indigo-700 hover:text-white" }
+                ].map((social, i) => (
+                  <a
+                    key={i}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`w-14 h-14 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-700 text-xl ${social.color} transition-all duration-300 shadow-sm`}
+                  >
+                    {social.icon}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right Side - Contact Form */}
+          <motion.div
+            className="lg:col-span-7"
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.4 }}
+          >
+            <div className="glass-card p-10 md:p-14 rounded-[3rem] h-full">
+              <form className="space-y-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <div className="space-y-3">
+                    <label className="text-slate-400 text-[10px] font-extrabold ml-1 uppercase tracking-[0.2em]">Your Name</label>
+                    <input
+                      type="text"
+                      placeholder="John Doe"
+                      className="w-full bg-slate-50/50 border border-slate-100 rounded-2xl px-8 py-5 text-slate-900 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/5 transition-all font-bold"
+                    />
+                  </div>
+                  <div className="space-y-3">
+                    <label className="text-slate-400 text-[10px] font-extrabold ml-1 uppercase tracking-[0.2em]">Email Address</label>
+                    <input
+                      type="email"
+                      placeholder="john@example.com"
+                      className="w-full bg-slate-50/50 border border-slate-100 rounded-2xl px-8 py-5 text-slate-900 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/5 transition-all font-bold"
+                    />
+                  </div>
+                </div>
+                <div className="space-y-3">
+                  <label className="text-slate-400 text-[10px] font-extrabold ml-1 uppercase tracking-[0.2em]">Subject</label>
+                  <input
+                    type="text"
+                    placeholder="How can I help you?"
+                    className="w-full bg-slate-50/50 border border-slate-100 rounded-2xl px-8 py-5 text-slate-900 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/5 transition-all font-bold"
+                  />
+                </div>
+                <div className="space-y-3">
+                  <label className="text-slate-400 text-[10px] font-extrabold ml-1 uppercase tracking-[0.2em]">Message</label>
+                  <textarea
+                    rows="6"
+                    placeholder="Write your message here..."
+                    className="w-full bg-slate-50/50 border border-slate-100 rounded-2xl px-8 py-5 text-slate-900 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/5 transition-all resize-none font-bold"
+                  ></textarea>
+                </div>
+                <button
+                  type="submit"
+                  className="btn-premium-grad w-full py-5 text-lg font-black"
+                >
+                  <FaPaperPlane className="text-sm" />
+                  Send Message
+                </button>
+              </form>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </main>
   );
 };
 

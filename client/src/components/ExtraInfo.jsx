@@ -1,227 +1,183 @@
 import { useState } from "react";
 import personal_info from "../assets/personal-infothumb.png";
-import { NavLink } from "react-router-dom";
-import { FaLinkedin } from "react-icons/fa";
-import { FaInstagram } from "react-icons/fa";
-import { FaGithub } from "react-icons/fa";
-import { FaFacebook } from "react-icons/fa";
-import { FaArrowRight } from "react-icons/fa";
+import { FaLinkedin, FaInstagram, FaGithub, FaFacebook, FaArrowRight, FaEnvelope, FaPhoneAlt, FaMapMarkerAlt } from "react-icons/fa";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function ExtraInfo() {
-    // State to track the active section
     const [activeSection, setActiveSection] = useState("about");
 
     const sectionContent = {
         about: (
-            <>
-                <div className="text-[40px] font-bold">
-                    <h1>About Me</h1>
+            <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                className="space-y-8"
+            >
+                <div className="space-y-4">
+                    <h2 className="text-3xl font-extrabold text-slate-900">About <span className="text-blue-600">Me</span></h2>
+                    <p className="text-slate-600 text-lg leading-relaxed font-medium">
+                        I am Dixit Desai, a passionate Full Stack Developer with over 1+ year of experience. I specialize in crafting high-performance, dynamic web applications.
+                    </p>
                 </div>
-                <div className="text-[20px] pt-[15px]">
-                    <p>I am Dixit Desai, a passionate Full Stack Developer with over 1+ year of experience in web development. I specialize in building dynamic and responsive web applications using the MERN stack (MongoDB, Express.js, React, Node.js).</p>
-                </div>
-                {/* Add About specific details */}
-                <div className="py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 px-4">
-                    {/* Email */}
-                    <div className="group bg-white w-full h-[120px] flex flex-col justify-center px-6 rounded-lg border-2 border-transparent hover:bg-gradient-to-r hover:from-[#2A3386] hover:to-[#00659A] p-1 transition-all duration-300 hover:shadow-lg">
-                        <h3 className="font-bold text-lg text-black group-hover:text-white transition-all duration-300">Email</h3>
-                        <NavLink>
-                            <p className="pt-2 text-black group-hover:text-white transition-all duration-300 break-words">dixitdesai809@gmail.com</p>
-                        </NavLink>
-                    </div>
 
-                    {/* Phone */}
-                    <div className="group bg-white w-full h-[120px] flex flex-col justify-center px-6 rounded-lg border-2 border-transparent hover:bg-gradient-to-r hover:from-[#2A3386] hover:to-[#00659A] p-1 transition-all duration-300 hover:shadow-lg">
-                        <h3 className="font-bold text-lg text-black group-hover:text-white transition-all duration-300">Phone</h3>
-                        <NavLink>
-                            <p className="pt-2 text-black group-hover:text-white transition-all duration-300">+91 9737080195</p>
-                        </NavLink>
-                    </div>
-
-                    {/* Address */}
-                    <div className="group bg-white w-full h-[120px] flex flex-col justify-center px-6 rounded-lg border-2 border-transparent hover:bg-gradient-to-r hover:from-[#2A3386] hover:to-[#00659A] p-1 transition-all duration-300 hover:shadow-lg">
-                        <h3 className="font-bold text-lg text-black group-hover:text-white transition-all duration-300">Address</h3>
-                        <p className="pt-2 text-black group-hover:text-white transition-all duration-300">Ahmedabad, Gujarat</p>
-                    </div>
-
-                    {/* Social Media */}
-                    <div className="group bg-white w-full h-[120px] flex flex-col justify-center px-6 rounded-lg border-2 border-transparent hover:bg-gradient-to-r hover:from-[#2A3386] hover:to-[#00659A] p-1 transition-all duration-300 hover:shadow-lg">
-                        <h3 className="text-lg font-semibold mb-2 group-hover:text-white">Follow Me</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {[
+                        { label: "Email", value: "dixitdesai809@gmail.com", icon: <FaEnvelope /> },
+                        { label: "Phone", value: "+91 9737080195", icon: <FaPhoneAlt /> },
+                        { label: "Address", value: "Ahmedabad, Gujarat", icon: <FaMapMarkerAlt /> }
+                    ].map((item, i) => (
+                        <div key={i} className="glass p-6 rounded-2xl border border-slate-200 shadow-xl shadow-blue-500/5 hover:border-blue-500/30 transition-all">
+                            <div className="flex items-center gap-3 text-blue-600 mb-2">
+                                {item.icon}
+                                <span className="text-xs font-bold uppercase tracking-widest">{item.label}</span>
+                            </div>
+                            <p className="text-slate-900 font-bold break-words">{item.value}</p>
+                        </div>
+                    ))}
+                    <div className="glass p-6 rounded-2xl border border-slate-200 shadow-xl shadow-blue-500/5 flex flex-col justify-center">
+                        <span className="text-xs font-bold uppercase tracking-widest text-blue-600 mb-3">Follow Me</span>
                         <div className="flex gap-4">
-                            <a href="https://www.linkedin.com/in/dixit-desai-b636072a5/" target="_blank" rel="noopener noreferrer" className="text-[#2A3386] text-2xl group-hover:text-white">
-                                <FaLinkedin />
-                            </a>
-                            <a href="https://www.instagram.com/dixit_official_0503/" target="_blank" rel="noopener noreferrer" className="text-[#E1306C] text-2xl group-hover:text-white">
-                                <FaInstagram />
-                            </a>
-                            <a href="https://github.com/DesaiDixit123/" target="_blank" rel="noopener noreferrer" className="text-black text-2xl group-hover:text-white">
-                                <FaGithub />
-                            </a>
-                            <a href="https://www.facebook.com/dixit.desai.9822?mibextid=rS40aB7S9Ucbxw6v" target="_blank" rel="noopener noreferrer" className="text-[#1877F2] text-2xl group-hover:text-white">
-                                <FaFacebook />
-                            </a>
+                            {[
+                                { icon: <FaLinkedin />, url: "https://www.linkedin.com/in/dixit-desai-b636072a5/", color: "text-blue-600" },
+                                { icon: <FaInstagram />, url: "https://www.instagram.com/dixit_official_0503/", color: "text-pink-600" },
+                                { icon: <FaGithub />, url: "https://github.com/DesaiDixit123/", color: "text-slate-900" },
+                                { icon: <FaFacebook />, url: "https://www.facebook.com/dixit.desai.9822?mibextid=rS40aB7S9Ucbxw6v", color: "text-blue-700" }
+                            ].map((social, i) => (
+                                <a key={i} href={social.url} target="_blank" rel="noopener noreferrer" className={`${social.color} text-xl hover:scale-110 transition-transform`}>
+                                    {social.icon}
+                                </a>
+                            ))}
                         </div>
                     </div>
                 </div>
-
-            </>
+            </motion.div>
         ),
         experience: (
-            <>
-                <div className="text-[40px] font-bold">
-                    <h1>Experience</h1>
-                </div>
-                <div className="text-[20px] pt-[15px]">
-                    <p> Dixit Desai has 1+ year of experience in web development. Currently, he is a Web Developer Intern at Cybernet IT Solution and previously interned at Coding Cloud, working on MERN stack projects, REST APIs, and responsive web applications.</p>
-                </div>
-                {/* Add Experience specific details */}
-                <div className="py-10 grid grid-cols-1 sm:grid-cols-2 gap-5 px-4">
-                    {/* Coding Cloud Internship (1/1/2024 - 1/7/2024) */}
-                    <div className="group bg-white w-full h-auto flex flex-col justify-center px-6 py-4 rounded-lg border-2 border-transparent hover:bg-gradient-to-r hover:from-[#2A3386] hover:to-[#00659A] p-1 transition-all duration-300 hover:shadow-lg">
-                        <h3 className="font-bold text-lg text-black group-hover:text-white transition-all duration-300">
-                            Coding Cloud Internship <br /> (1/1/2024 - 1/7/2024)
-                        </h3>
-                        <p className="pt-2 text-black group-hover:text-white transition-all duration-300">
-                            Worked on full-stack MERN projects, developed REST APIs, and built responsive web applications.
-                        </p>
-                    </div>
-
-                    {/* Cybernet IT Solution (Full-time, 1/8/2024 - Present) */}
-                    <div className="group bg-white w-full h-auto flex flex-col justify-center px-6 py-4 rounded-lg border-2 border-transparent hover:bg-gradient-to-r hover:from-[#2A3386] hover:to-[#00659A] p-1 transition-all duration-300 hover:shadow-lg">
-                        <h3 className="font-bold text-lg text-black group-hover:text-white transition-all duration-300">
-                            Cybernet IT Solution (Full-time, 1/8/2024 - Present)
-                        </h3>
-                        <p className="pt-2 text-black group-hover:text-white transition-all duration-300">
-                            Currently enhancing skills in MERN stack and web application development, working on complex projects.
-                        </p>
-                    </div>
+            <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                className="space-y-8"
+            >
+                <div className="space-y-4">
+                    <h2 className="text-3xl font-extrabold text-slate-900">Experience</h2>
+                    <p className="text-slate-600 font-medium">Currently bridging the gap between design and scalable backend systems.</p>
                 </div>
 
-
-            </>
+                <div className="space-y-6">
+                    {[
+                        { title: "Cybernet IT Solution", role: "Web Developer Intern", date: "Aug 2024 - Present", desc: "Enhancing skills in MERN stack and developing complex web applications." },
+                        { title: "Coding Cloud", role: "Internship", date: "Jan 2024 - Jul 2024", desc: "Worked on full-stack MERN projects and REST API development." }
+                    ].map((exp, i) => (
+                        <div key={i} className="glass p-8 rounded-3xl border border-slate-200 relative overflow-hidden group shadow-xl shadow-blue-500/5">
+                            <div className="absolute top-0 right-0 w-24 h-24 bg-blue-500/5 rounded-full -mr-8 -mt-8 group-hover:bg-blue-500/10 transition-colors" />
+                            <span className="text-blue-600 text-sm font-bold">{exp.date}</span>
+                            <h3 className="text-xl font-bold text-slate-900 mt-2">{exp.role}</h3>
+                            <p className="text-slate-700 font-bold mb-3">{exp.title}</p>
+                            <p className="text-slate-600 text-sm leading-relaxed font-medium">{exp.desc}</p>
+                        </div>
+                    ))}
+                </div>
+            </motion.div>
         ),
         education: (
-            <>
-                <div className="text-[40px] font-bold">
-                    <h1>Education</h1>
+            <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                className="space-y-8"
+            >
+                <h2 className="text-3xl font-extrabold text-slate-900">Education</h2>
+                <div className="grid grid-cols-1 gap-4">
+                    {[
+                        { level: "BCA", inst: "GTU (Gujarat Technological University)", year: "2021 - 2024", result: "CGPA: 7.20" },
+                        { level: "12th (GHSEB)", inst: "Gujarat Higher Secondary Board", year: "2020 - 2021", result: "Marks: 63%" },
+                        { level: "10th (GHSEB)", inst: "Gujarat Secondary Board", year: "2018 - 2019", result: "Marks: 63%" }
+                    ].map((edu, i) => (
+                        <div key={i} className="glass p-6 rounded-2xl border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl shadow-blue-500/5">
+                            <div>
+                                <h4 className="text-lg font-bold text-slate-900">{edu.level}</h4>
+                                <p className="text-slate-600 text-sm font-medium">{edu.inst}</p>
+                            </div>
+                            <div className="text-right">
+                                <p className="text-blue-600 font-extrabold">{edu.year}</p>
+                                <p className="text-slate-500 text-xs font-bold uppercase tracking-widest">{edu.result}</p>
+                            </div>
+                        </div>
+                    ))}
                 </div>
-                <div className="text-[20px] pt-[15px]">
-                    <p>Here's a brief overview of my education background:</p>
-                </div>
-
-                <div className="py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-4">
-                    {/* 10th Education */}
-                    <div className="group bg-white w-full h-auto flex flex-col justify-center px-6 py-4 rounded-lg border-2 border-transparent hover:bg-gradient-to-r hover:from-[#2A3386] hover:to-[#00659A] p-1 transition-all duration-300 hover:shadow-lg">
-                        <h3 className="font-bold text-lg text-black group-hover:text-white transition-all duration-300">
-                            10th (GHSEB) <br /> Gujarat Secondary and Higher Secondary Education Board
-                        </h3>
-                        <p className="pt-2 text-black group-hover:text-white transition-all duration-300">
-                            Year: 2018 - 2019
-                        </p>
-                        <p className="pt-2 text-black group-hover:text-white transition-all duration-300">
-                            Marks: 63%
-                        </p>
-                    </div>
-
-                    {/* 12th Education */}
-                    <div className="group bg-white w-full h-auto flex flex-col justify-center px-6 py-4 rounded-lg border-2 border-transparent hover:bg-gradient-to-r hover:from-[#2A3386] hover:to-[#00659A] p-1 transition-all duration-300 hover:shadow-lg">
-                        <h3 className="font-bold text-lg text-black group-hover:text-white transition-all duration-300">
-                            12th (GHSEB) <br /> Gujarat Secondary and Higher Secondary Education Board
-                        </h3>
-                        <p className="pt-2 text-black group-hover:text-white transition-all duration-300">
-                            Year: 2020 - 2021
-                        </p>
-                        <p className="pt-2 text-black group-hover:text-white transition-all duration-300">
-                            Marks: 63%
-                        </p>
-                    </div>
-
-                    {/* BCA Education */}
-                    <div className="group bg-white w-full h-auto flex flex-col justify-center px-6 py-4 rounded-lg border-2 border-transparent hover:bg-gradient-to-r hover:from-[#2A3386] hover:to-[#00659A] p-1 transition-all duration-300 hover:shadow-lg">
-                        <h3 className="font-bold text-lg text-black group-hover:text-white transition-all duration-300">
-                            BCA (GTU) <br /> Gujarat Technological University
-                        </h3>
-                        <p className="pt-2 text-black group-hover:text-white transition-all duration-300">
-                            Year: 2021 - 2024
-                        </p>
-                        <p className="pt-2 text-black group-hover:text-white transition-all duration-300">
-                            CGPA: 7.20
-                        </p>
-                    </div>
-                </div>
-
-            </>
+            </motion.div>
         ),
-
         skills: (
-            <>
-                <div className="text-[40px] font-bold">
-                    <h1>Skills</h1>
+            <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                className="space-y-8"
+            >
+                <h2 className="text-3xl font-extrabold text-slate-900">Skills & <span className="text-blue-600">Expertise</span></h2>
+                <div className="space-y-6">
+                    {[
+                        "Proficient in JavaScript, React, and Node.js for creating dynamic, responsive applications.",
+                        "Experienced with MongoDB, Express.js, and building RESTful APIs.",
+                        "Versatile with Tailwind CSS, Bootstrap, and cloud services like AWS and Cloudinary.",
+                        "Continuous learner keeping up with the latest industry trends and best practices."
+                    ].map((text, i) => (
+                        <div key={i} className="flex gap-4">
+                            <div className="mt-1.5 w-6 h-6 rounded-full bg-blue-50 border border-blue-200 flex items-center justify-center shrink-0">
+                                <FaArrowRight className="text-[10px] text-blue-600" />
+                            </div>
+                            <p className="text-slate-700 text-lg leading-relaxed font-medium">{text}</p>
+                        </div>
+                    ))}
                 </div>
-                <div className="text-base md:text-lg lg:text-xl pt-4 md:pt-6 px-4 md:px-8">
-                    {/* First Point */}
-                    <p className="flex items-start gap-4 mb-4">
-                        <FaArrowRight className="text-blue-900 text-2xl md:text-3xl" />
-                        <span>
-                            I have developed a strong skill set in various web development technologies. I am proficient in <strong>JavaScript</strong>, <strong>React</strong>, and <strong>Node.js</strong> for creating dynamic and responsive web applications. I am well-versed in using <strong>MongoDB</strong> for efficient database management. Additionally, I have experience working with <strong>Express.js</strong> to build RESTful APIs. I am also comfortable with using version control tools like <strong>Git</strong> for collaboration and code management.
-                        </span>
-                    </p>
-
-                    {/* Second Point */}
-                    <p className="flex items-start gap-4 mb-4">
-                        <FaArrowRight className="text-blue-900 text-2xl md:text-3xl" />
-                        <span>
-                            My expertise extends to working with frontend frameworks like <strong>Tailwind CSS</strong> and <strong>Bootstrap</strong> for responsive design. I have hands-on experience with cloud services like <strong>Cloudinary</strong> and <strong>AWS</strong> for image and file storage, as well as handling user authentication and authorization using <strong>JWT</strong> and <strong>OAuth</strong>. I am also familiar with tools like <strong>Postman</strong> for API testing and debugging.
-                        </span>
-                    </p>
-
-                    {/* Third Point */}
-                    <p className="flex items-start gap-4">
-                        <FaArrowRight className="text-blue-900 text-2xl md:text-3xl" />
-                        <span>
-                            Furthermore, I have experience with deployment and continuous integration using services like <strong>Heroku</strong> and <strong>Netlify</strong>. I am constantly learning and keeping up with the latest trends and best practices in web development to build scalable and optimized applications.
-                        </span>
-                    </p>
-                </div>
-
-            </>
+            </motion.div>
         )
-
     };
 
     return (
-        <>
-            <div className="h-full py-[50px]">
+        <section className="min-h-screen pt-32 pb-20 px-6 relative overflow-hidden bg-white">
+            {/* Background Accent */}
+            <div className="absolute top-1/4 -right-20 w-80 h-80 bg-blue-500/5 rounded-full blur-[120px] -z-10" />
 
-                <div className="flex justify-center py-[30px] gap-[40px] flex-wrap">
-                    {['about', 'experience', 'education', 'skills'].map((section) => (
-                        <button
-                            key={section}
-                            onClick={() => setActiveSection(section)}
-                            className={`w-[180px] text-[20px] font-semibold rounded-[14px] h-[50px] flex justify-center items-center transition-all duration-300 ${activeSection === section
-                                ? "bg-gradient-to-r from-[#2A3386] to-[#00659A] text-white"
-                                : "bg-[#F7F7F7] text-black hover:bg-gradient-to-r hover:from-[#2A3386] hover:to-[#00659A] hover:text-white"
-                                }`}
-                        >
-                            {section.toUpperCase()}
-                        </button>
-                    ))}
-                </div>
+            <div className="container mx-auto max-w-7xl">
+                <div className="flex flex-col lg:flex-row gap-16 items-start">
+                    {/* Left Side: Illustration & Navigation */}
+                    <div className="lg:w-1/3 space-y-12">
+                        <div className="relative group">
+                            <div className="absolute inset-0 bg-blue-500/10 blur-3xl rounded-full opacity-50 group-hover:opacity-100 transition-opacity" />
+                            <motion.img
+                                src={personal_info}
+                                alt="Personal Info"
+                                className="relative rounded-[2.5rem] grayscale hover:grayscale-0 transition-all duration-700 w-full shadow-2xl shadow-blue-500/10"
+                                initial={{ opacity: 0, scale: 0.9 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                            />
+                        </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 px-[20px] sm:px-[40px] md:px-[80px] py-[50px]">
-                    <div className="mb-6 md:mb-0">
-                        <img src={personal_info} alt="Personal Info" className="pr-8" />
+                        <div className="flex flex-col gap-3">
+                            {['about', 'experience', 'education', 'skills'].map((section) => (
+                                <button
+                                    key={section}
+                                    onClick={() => setActiveSection(section)}
+                                    className={`px-8 py-5 rounded-2xl flex items-center justify-between text-lg font-bold transition-all duration-300 border ${activeSection === section
+                                        ? "bg-blue-600 border-blue-500 text-white shadow-xl shadow-blue-500/20"
+                                        : "bg-white border-slate-200 text-slate-500 hover:border-blue-500/30 shadow-sm"
+                                        }`}
+                                >
+                                    {section.toUpperCase()}
+                                    <FaArrowRight className={`text-sm transition-transform ${activeSection === section ? "translate-x-1" : "opacity-0"}`} />
+                                </button>
+                            ))}
+                        </div>
                     </div>
 
-                    <div className="pt-[20px]">
-                        {sectionContent[activeSection]}
-                        <div className="py-[40px] grid grid-cols-2 gap-5">
-                            {/* Follow Me Section */}
-                        </div>
+                    {/* Right Side: Tab Content */}
+                    <div className="lg:w-2/3 glass p-8 md:p-16 rounded-[3rem] border border-slate-200/60 shadow-2xl relative">
+                        <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-500/5 to-transparent rounded-bl-[100%]" />
+                        <AnimatePresence mode="wait">
+                            {sectionContent[activeSection]}
+                        </AnimatePresence>
                     </div>
                 </div>
             </div>
-
-        </>
+        </section>
     );
 }

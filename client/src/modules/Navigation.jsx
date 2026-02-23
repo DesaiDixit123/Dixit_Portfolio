@@ -1,82 +1,106 @@
 import { useState, useEffect } from "react";
 import { NavLink } from "react-router-dom";
-import logo from "../assets/DixitWeb.png";
-import { FaArrowRight } from "react-icons/fa";
+import { HiMenuAlt3, HiX } from "react-icons/hi";
+import { motion, AnimatePresence } from "framer-motion";
+import dixitLogo from "../assets/dixitsir_logo1.png";
 
 export default function Navigation() {
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const [isScrolled, setIsScrolled] = useState(false);
+    const [isOpen, setIsOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
 
     useEffect(() => {
         const handleScroll = () => {
-            setIsScrolled(window.scrollY > 50);
+            setScrolled(window.scrollY > 20);
         };
-
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
+    const navLinks = [
+        { name: "Home", path: "/" },
+        { name: "About", path: "/about" },
+        { name: "Projects", path: "/projects" },
+        { name: "Skills", path: "/skills" },
+        { name: "Success Story", path: "/story" },
+        { name: "Contact", path: "/contact" },
+    ];
+
     return (
-        <div
-            className={`nav flex justify-between items-center px-4 py-3 md:px-7 md:py-5 border-b-2 transition-all duration-300 ${isScrolled ? "fixed top-0 w-full bg-white shadow-lg z-50" : "relative bg-transparent"}`}
-        >
-            {/* Logo */}
-            <NavLink to="/">
-                <img src={logo} alt="Logo" className="w-[150px] md:w-[200px]" />
-            </NavLink>
+        <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? "py-3" : "py-6"}`}>
+            <div className="container mx-auto px-6">
+                <div className={`glass-navbar rounded-full px-8 py-3 flex items-center justify-between transition-all duration-500 ${scrolled ? "shadow-lg shadow-indigo-500/5 border-slate-200/50" : "bg-white/20 border-transparent shadow-none"}`}>
+                    <NavLink to="/" className="group flex items-center gap-1">
+                        <img src={dixitLogo} alt="Dixit Logo" className="h-12 w-auto group-hover:scale-105 transition-transform" />
+                    </NavLink>
 
-            {/* Navigation Links */}
-            <div className="hidden md:flex font-semibold">
-                <ul className="flex gap-5">
-                    <li><NavLink to="/" className="hover:text-blue-600">Home</NavLink></li>
-                    <li><NavLink to="/about" className="hover:text-blue-600">About Us</NavLink></li>
-                    <li><NavLink to="/projects" className="hover:text-blue-600">Projects</NavLink></li>
-                    <li><NavLink to="/skills" className="hover:text-blue-600">Skills</NavLink></li>
-                    <li><a href="/Dixit_Resume.pdf" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600">Resume</a></li>
-                    <li><NavLink to="/story" className="hover:text-blue-600">Story</NavLink></li>
-                    <li><NavLink to="/contact" className="hover:text-blue-600">Contact Me</NavLink></li>
-                </ul>
-            </div>
+                    {/* Desktop Navigation */}
+                    <div className="hidden md:flex items-center gap-10">
+                        {navLinks.map((link) => (
+                            <NavLink
+                                key={link.name}
+                                to={link.path}
+                                className={({ isActive }) =>
+                                    `text-sm font-bold tracking-tight transition-all duration-300 hover:text-indigo-600 ${isActive ? "nav-link-active" : "text-slate-500"
+                                    }`
+                                }
+                            >
+                                {link.name}
+                            </NavLink>
+                        ))}
+                    </div>
 
-            {/* Let's Talk Button */}
-            <div className="hidden md:flex">
-                <NavLink to="/contact">
-                    <button className="bg-gradient-to-r from-[#2A3386] to-[#00659A] text-white font-semibold w-[120px] h-[40px] flex justify-center items-center rounded-[20px] hover:shadow-lg hover:scale-105">
-                        Let's Talk <span className="pl-2"><FaArrowRight /></span>
+                    {/* CTA Button */}
+                    <div className="hidden md:block">
+                        <NavLink to="/contact">
+                            <button className="px-6 py-2 rounded-full bg-slate-900 text-white text-sm font-bold hover:bg-slate-800 transition-all active:scale-95">
+                                Say Hello
+                            </button>
+                        </NavLink>
+                    </div>
+
+                    {/* Mobile Toggle */}
+                    <button
+                        className="md:hidden w-10 h-10 flex items-center justify-center rounded-full bg-slate-900 text-white shadow-lg"
+                        onClick={() => setIsOpen(!isOpen)}
+                    >
+                        {isOpen ? <HiX size={20} /> : <HiMenuAlt3 size={20} />}
                     </button>
-                </NavLink>
-            </div>
-
-            {/* Hamburger Menu */}
-            <div className="md:hidden flex items-center">
-                <button onClick={() => setIsMenuOpen(!isMenuOpen)}>
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="h-6 w-6">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
-                    </svg>
-                </button>
+                </div>
             </div>
 
             {/* Mobile Menu */}
-            {isMenuOpen && (
-                <div className="absolute top-[70px] left-0 right-0 bg-white shadow-md md:hidden">
-                    <ul className="flex flex-col gap-5 py-5 px-7">
-                        <li><NavLink to="/" onClick={() => setIsMenuOpen(false)} className="hover:text-blue-600">Home</NavLink></li>
-                        <li><NavLink to="/about" onClick={() => setIsMenuOpen(false)} className="hover:text-blue-600">About Us</NavLink></li>
-                        <li><NavLink to="/projects" onClick={() => setIsMenuOpen(false)} className="hover:text-blue-600">Projects</NavLink></li>
-                        <li><NavLink to="/skills" onClick={() => setIsMenuOpen(false)} className="hover:text-blue-600">Skills</NavLink></li>
-                        <li><a href="/Dixit_Resume.pdf" target="_blank" rel="noopener noreferrer" onClick={() => setIsMenuOpen(false)} className="hover:text-blue-600">Resume</a></li>
-                        <li><NavLink to="/story" onClick={() => setIsMenuOpen(false)} className="hover:text-blue-600">Story</NavLink></li>
-                        <li><NavLink to="/contact" onClick={() => setIsMenuOpen(false)} className="hover:text-blue-600">Contact Me</NavLink></li>
-                        <li>
-                            <NavLink to="/contact" onClick={() => setIsMenuOpen(false)}>
-                                <button className="bg-gradient-to-r from-[#2A3386] to-[#00659A] text-white font-semibold w-full py-2 rounded-md">
-                                    Let's Talk <FaArrowRight className="inline ml-2" />
+            <AnimatePresence>
+                {isOpen && (
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.95, y: -20 }}
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.95, y: -20 }}
+                        className="md:hidden absolute top-full left-0 right-0 p-6"
+                    >
+                        <div className="glass-card rounded-[2.5rem] p-10 flex flex-col gap-8 items-center shadow-2xl border-white/50">
+                            {navLinks.map((link) => (
+                                <NavLink
+                                    key={link.name}
+                                    to={link.path}
+                                    onClick={() => setIsOpen(false)}
+                                    className={({ isActive }) =>
+                                        `text-2xl font-extrabold transition-all ${isActive ? "text-indigo-600 scale-110" : "text-slate-900 hover:text-indigo-600"
+                                        }`
+                                    }
+                                >
+                                    {link.name}
+                                </NavLink>
+                            ))}
+
+                            <NavLink to="/contact" onClick={() => setIsOpen(false)} className="w-full">
+                                <button className="w-full btn-premium py-5 text-xl">
+                                    Get In Touch
                                 </button>
                             </NavLink>
-                        </li>
-                    </ul>
-                </div>
-            )}
-        </div>
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </nav>
     );
 }

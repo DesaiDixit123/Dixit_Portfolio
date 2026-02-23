@@ -1,0 +1,28 @@
+﻿
+> client@0.0.0 lint
+> eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0
+
+
+C:\desai\Dixit_Portfolio\client\src\components\Home.jsx
+  89:8  warning  React Hook useEffect has a missing dependency: 'titles.length'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+C:\desai\Dixit_Portfolio\client\src\components\Services.jsx
+  40:23  error  'title' is missing in props validation        react/prop-types
+  40:30  error  'description' is missing in props validation  react/prop-types
+  40:43  error  'points' is missing in props validation       react/prop-types
+  40:51  error  'icon' is missing in props validation         react/prop-types
+  40:57  error  'color' is missing in props validation        react/prop-types
+  40:64  error  'index' is missing in props validation        react/prop-types
+  56:17  error  'points.map' is missing in props validation   react/prop-types
+
+C:\desai\Dixit_Portfolio\client\src\components\Skills.jsx
+   3:22  error  'title' is missing in props validation       react/prop-types
+   3:29  error  'skills' is missing in props validation      react/prop-types
+   3:37  error  'icon' is missing in props validation        react/prop-types
+   3:43  error  'color' is missing in props validation       react/prop-types
+   3:50  error  'delay' is missing in props validation       react/prop-types
+  24:25  error  'skills.map' is missing in props validation  react/prop-types
+  31:25  error  'skills.map' is missing in props validation  react/prop-types
+
+Γ£û 15 problems (14 errors, 1 warning)
+
